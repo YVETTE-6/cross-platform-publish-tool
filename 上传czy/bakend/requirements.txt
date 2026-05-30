@@ -1,0 +1,10 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.3
+sqlalchemy==2.0.41
+aiosqlite==0.21.0
+markdown-it-py==3.0.0
+mdit-py-plugins==0.4.2
+httpx==0.28.1
+python-multipart==0.0.20
+css-inline==0.14.1
+patchright>=1.60.0
