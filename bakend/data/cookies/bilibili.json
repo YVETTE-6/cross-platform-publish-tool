@@ -1,0 +1,247 @@
+[
+  {
+    "name": "buvid3",
+    "value": "0E01018E-E583-B515-5799-8B921CE70CC674842infoc",
+    "domain": ".bilibili.com",
+    "path": "/",
+    "expires": 1814676573.993302
+  },
+  {
+    "name": "b_nut",
+    "value": "1780116574",
+    "domain": ".bilibili.com",
+    "path": "/",
+    "expires": 1811652573.993501
+  },
+  {
+    "name": "buvid_fp",
+    "value": "938ed83b2f2aa24f1a0efe3ce04dc70f",
+    "domain": ".bilibili.com",
+    "path": "/",
+    "expires": 1811652576
+  },
+  {
+    "name": "SESSDATA",
+    "value": "7e1ae74f%2C1795668607%2C329b6%2A51CjB3IJMkNM4XZuXZ9MTc5lKzB04Z8zHTkUCUr0hKwU4TJLG0w9wBAoFDbIvaFeljsXoSVnFsSXJoWEtMQ3hmaGlfMy10S3N5UGFaOXNXdURWMkdOUlkxYUNYZkRsRzdvWFMtWUkxVFlPQzZleDBTTUhvMmR5U25pVG1XT0RMUzBqYTlYeW94QTFBIIEC",
+    "domain": ".bilibili.com",
+    "path": "/",
+    "expires": 1795668606.860634
+  },
+  {
+    "name": "bili_jct",
+    "value": "29a9738c8c9788fa4f1fca343c25f429",
+    "domain": ".bilibili.com",
+    "path": "/",
+    "expires": 1795668606.860794
+  },
+  {
+    "name": "DedeUserID",
+    "value": "327307425",
+    "domain": ".bilibili.com",
+    "path": "/",
+    "expires": 1795668606.860836
+  },
+  {
+    "name": "DedeUserID__ckMd5",
+    "value": "2f15e844de08747e",
+    "domain": ".bilibili.com",
+    "path": "/",
+    "expires": 1795668606.86087
+  },
+  {
+    "name": "_uuid",
+    "value": "C68CFC8A-59C1-106610-DFF10-8CBCFC17EECB08464infoc",
+    "domain": ".bilibili.com",
+    "path": "/",
+    "expires": 1811652608
+  },
+  {
+    "name": "SESSDATA",
+    "value": "7e1ae74f%2C1795668607%2C329b6%2A51CjB3IJMkNM4XZuXZ9MTc5lKzB04Z8zHTkUCUr0hKwU4TJLG0w9wBAoFDbIvaFeljsXoSVnFsSXJoWEtMQ3hmaGlfMy10S3N5UGFaOXNXdURWMkdOUlkxYUNYZkRsRzdvWFMtWUkxVFlPQzZleDBTTUhvMmR5U25pVG1XT0RMUzBqYTlYeW94QTFBIIEC",
+    "domain": ".biligame.com",
+    "path": "/",
+    "expires": 1795668606.823713
+  },
+  {
+    "name": "bili_jct",
+    "value": "29a9738c8c9788fa4f1fca343c25f429",
+    "domain": ".biligame.com",
+    "path": "/",
+    "expires": 1795668606.823883
+  },
+  {
+    "name": "DedeUserID",
+    "value": "327307425",
+    "domain": ".biligame.com",
+    "path": "/",
+    "expires": 1795668606.823923
+  },
+  {
+    "name": "DedeUserID__ckMd5",
+    "value": "2f15e844de08747e",
+    "domain": ".biligame.com",
+    "path": "/",
+    "expires": 1795668606.823957
+  },
+  {
+    "name": "sid",
+    "value": "eczpw9js",
+    "domain": ".biligame.com",
+    "path": "/",
+    "expires": 1795668606.823987
+  },
+  {
+    "name": "SESSDATA",
+    "value": "7e1ae74f%2C1795668607%2C329b6%2A51CjB3IJMkNM4XZuXZ9MTc5lKzB04Z8zHTkUCUr0hKwU4TJLG0w9wBAoFDbIvaFeljsXoSVnFsSXJoWEtMQ3hmaGlfMy10S3N5UGFaOXNXdURWMkdOUlkxYUNYZkRsRzdvWFMtWUkxVFlPQzZleDBTTUhvMmR5U25pVG1XT0RMUzBqYTlYeW94QTFBIIEC",
+    "domain": ".bilibili.cn",
+    "path": "/",
+    "expires": 1795668607.051794
+  },
+  {
+    "name": "bili_jct",
+    "value": "29a9738c8c9788fa4f1fca343c25f429",
+    "domain": ".bilibili.cn",
+    "path": "/",
+    "expires": 1795668607.051953
+  },
+  {
+    "name": "DedeUserID",
+    "value": "327307425",
+    "domain": ".bilibili.cn",
+    "path": "/",
+    "expires": 1795668607.052009
+  },
+  {
+    "name": "DedeUserID__ckMd5",
+    "value": "2f15e844de08747e",
+    "domain": ".bilibili.cn",
+    "path": "/",
+    "expires": 1795668607.052044
+  },
+  {
+    "name": "sid",
+    "value": "mn6q2kp5",
+    "domain": ".bilibili.cn",
+    "path": "/",
+    "expires": 1795668607.052076
+  },
+  {
+    "name": "SESSDATA",
+    "value": "7e1ae74f%2C1795668607%2C329b6%2A51CjB3IJMkNM4XZuXZ9MTc5lKzB04Z8zHTkUCUr0hKwU4TJLG0w9wBAoFDbIvaFeljsXoSVnFsSXJoWEtMQ3hmaGlfMy10S3N5UGFaOXNXdURWMkdOUlkxYUNYZkRsRzdvWFMtWUkxVFlPQzZleDBTTUhvMmR5U25pVG1XT0RMUzBqYTlYeW94QTFBIIEC",
+    "domain": ".huasheng.cn",
+    "path": "/",
+    "expires": 1795668606.303272
+  },
+  {
+    "name": "bili_jct",
+    "value": "29a9738c8c9788fa4f1fca343c25f429",
+    "domain": ".huasheng.cn",
+    "path": "/",
+    "expires": 1795668606.303478
+  },
+  {
+    "name": "DedeUserID",
+    "value": "327307425",
+    "domain": ".huasheng.cn",
+    "path": "/",
+    "expires": 1795668606.303545
+  },
+  {
+    "name": "DedeUserID__ckMd5",
+    "value": "2f15e844de08747e",
+    "domain": ".huasheng.cn",
+    "path": "/",
+    "expires": 1795668606.3036
+  },
+  {
+    "name": "sid",
+    "value": "eqla714y",
+    "domain": ".huasheng.cn",
+    "path": "/",
+    "expires": 1795668606.303649
+  },
+  {
+    "name": "bmg_af_switch",
+    "value": "1",
+    "domain": "www.bilibili.com",
+    "path": "/",
+    "expires": -1
+  },
+  {
+    "name": "bmg_src_def_domain",
+    "value": "i0.hdslb.com",
+    "domain": "www.bilibili.com",
+    "path": "/",
+    "expires": -1
+  },
+  {
+    "name": "bmg_af_sc",
+    "value": "{\"none\":{\"on\":1,\"def\":\"i0.hdslb.com\"},\"sgp\":{\"on\":1,\"def\":\"i0-sgp.hdslb.com\"}}",
+    "domain": "www.bilibili.com",
+    "path": "/",
+    "expires": -1
+  },
+  {
+    "name": "home_feed_column",
+    "value": "4",
+    "domain": ".bilibili.com",
+    "path": "/",
+    "expires": 1811652611
+  },
+  {
+    "name": "browser_resolution",
+    "value": "1280-720",
+    "domain": ".bilibili.com",
+    "path": "/",
+    "expires": 1811652611
+  },
+  {
+    "name": "buvid4",
+    "value": "BD7F698D-B60A-0589-8AF3-B34B7081BE9675970-026053012-90GslooSMtm7Je7ct+oYOVqiBP12RfhVFq8glKpvLCxm4jMhvjYodZ9bMBQj0RVU",
+    "domain": ".bilibili.com",
+    "path": "/",
+    "expires": 1814676612.919161
+  },
+  {
+    "name": "theme-tip-show",
+    "value": "SHOWED",
+    "domain": ".bilibili.com",
+    "path": "/",
+    "expires": 1811652612
+  },
+  {
+    "name": "bili_ticket",
+    "value": "eyJhbGciOiJIUzI1NiIsImtpZCI6InMwMyIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3ODAzNzU4MTMsImlhdCI6MTc4MDExNjU1MywicGx0IjotMX0.ryx7py5ONjdOWT7yP5R0UuFU9dHVchnLC8c2X_ZqtI4",
+    "domain": ".bilibili.com",
+    "path": "/",
+    "expires": 1780375812
+  },
+  {
+    "name": "bili_ticket_expires",
+    "value": "1780375753",
+    "domain": ".bilibili.com",
+    "path": "/",
+    "expires": 1780375812
+  },
+  {
+    "name": "CURRENT_FNVAL",
+    "value": "2000",
+    "domain": ".bilibili.com",
+    "path": "/",
+    "expires": 1811652612
+  },
+  {
+    "name": "b_lsid",
+    "value": "F65AB346_19E7737E777",
+    "domain": ".bilibili.com",
+    "path": "/",
+    "expires": -1
+  },
+  {
+    "name": "sid",
+    "value": "mozpefpw",
+    "domain": ".bilibili.com",
+    "path": "/",
+    "expires": -1
+  }
+]
