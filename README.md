@@ -176,7 +176,6 @@ npm run dev
 │   │   ├── models.py              # SQLAlchemy数据模型
 │   │   ├── schemas.py             # Pydantic数据验证
 │   │   ├── api/                   # API路由
-│   │   │   ├── __init__.py
 │   │   │   ├── articles.py        # 文章接口
 │   │   │   ├── auth.py            # 认证接口
 │   │   │   ├── images.py          # 图片接口
@@ -191,7 +190,6 @@ npm run dev
 │   │   │   ├── weixin.py          # 微信公众号
 │   │   │   └── xiaohongshu.py     # 小红书
 │   │   ├── services/              # 业务服务
-│   │   │   ├── __init__.py
 │   │   │   ├── content.py         # 内容处理
 │   │   │   ├── image_host.py      # 图片服务
 │   │   │   ├── browser.py         # 浏览器管理
@@ -203,35 +201,18 @@ npm run dev
 │   │       └── xiaohongshu.html
 │   ├── data/                      # 数据目录
 │   └── requirements.txt           # Python依赖
-└── frontend/                      # 前端应用
-    ├── src/
-    │   ├── main.tsx               # 入口文件
-    │   ├── App.tsx                # 根组件
-    │   ├── index.css              # 全局样式
-    │   ├── api/                   # API客户端
-    │   │   ├── client.ts          # HTTP客户端
-    │   │   ├── articles.ts
-    │   │   ├── auth.ts
-    │   │   ├── images.ts
-    │   │   └── publish.ts
-    │   ├── components/            # UI组件
-    │   │   ├── TopBar.tsx         # 顶部栏
-    │   │   ├── ArticleList.tsx    # 文章列表
-    │   │   ├── EditorPanel.tsx    # 编辑器
-    │   │   ├── PublishPanel.tsx   # 发布面板
-    │   │   ├── AuthModal.tsx      # 认证弹窗
-    │   │   └── HistoryPanel.tsx   # 历史记录
-    │   ├── stores/                # 状态管理
-    │   │   ├── articleStore.ts
-    │   │   ├── authStore.ts
-    │   │   ├── publishStore.ts
-    │   │   └── aiStore.ts
-    │   ├── types/                 # TypeScript类型
-    │   │   └── index.ts
-    │   └── assets/                # 静态资源
+└── frontend/
+    ├── public
+    ├── src
+    ├── README.md
+    ├── eslint.config.js
+    ├── index.html
+    ├── package-lock.json
     ├── package.json
-    ├── vite.config.ts
-    └── tsconfig.json
+    ├── tsconfig.app.json
+    ├── tsconfig.json
+    ├── tsconfig.node.json
+    └── vite.config.ts
 ```
 
 ## 项目结构配置说明
