@@ -17,29 +17,31 @@
 
 ### 前端
 
-| 技术 | 版本 | 用途 |
-|------|------|------|
-| React | 19.2.6 | UI框架 |
-| TypeScript | 6.0.2 | 类型安全 |
-| Vite | 8.0.12 | 构建工具 |
-| Tailwind CSS | 4.3.0 | 样式框架 |
-| Zustand | 5.0.14 | 状态管理 |
-| @uiw/react-md-editor | 4.1.1 | Markdown编辑器 |
-| Framer Motion | 12.40.0 | 动画效果 |
-| Lucide React | 1.17.0 | 图标库 |
+
+| 技术                 | 版本    | 用途           |
+| -------------------- | ------- | -------------- |
+| React                | 19.2.6  | UI框架         |
+| TypeScript           | 6.0.2   | 类型安全       |
+| Vite                 | 8.0.12  | 构建工具       |
+| Tailwind CSS         | 4.3.0   | 样式框架       |
+| Zustand              | 5.0.14  | 状态管理       |
+| @uiw/react-md-editor | 4.1.1   | Markdown编辑器 |
+| Framer Motion        | 12.40.0 | 动画效果       |
+| Lucide React         | 1.17.0  | 图标库         |
 
 ### 后端
 
-| 技术 | 版本 | 用途 |
-|------|------|------|
-| FastAPI | 0.115.12 | Web框架 |
-| Uvicorn | 0.34.3 | ASGI服务器 |
-| SQLAlchemy | 2.0.41 | ORM |
-| Aiosqlite | 0.21.0 | 异步SQLite |
-| Markdown-it-py | 3.0.0 | Markdown解析 |
-| HTTPCX | 0.28.1 | HTTP客户端 |
-| CSS Inline | 0.14.1 | CSS内联化 |
-| Patchright | >=1.60.0 | 浏览器自动化 |
+
+| 技术           | 版本     | 用途         |
+| -------------- | -------- | ------------ |
+| FastAPI        | 0.115.12 | Web框架      |
+| Uvicorn        | 0.34.3   | ASGI服务器   |
+| SQLAlchemy     | 2.0.41   | ORM          |
+| Aiosqlite      | 0.21.0   | 异步SQLite   |
+| Markdown-it-py | 3.0.0    | Markdown解析 |
+| HTTPCX         | 0.28.1   | HTTP客户端   |
+| CSS Inline     | 0.14.1   | CSS内联化    |
+| Patchright     | >=1.60.0 | 浏览器自动化 |
 
 ### 数据库
 
@@ -150,30 +152,31 @@ npm run dev
 
 后端提供完整的RESTful API，主要包括：
 
-| 模块 | 路径前缀 | 说明 |
-|------|----------|------|
-| 文章管理 | `/api/articles` | CRUD操作 |
-| 图片管理 | `/api/images` | 图片上传/访问 |
-| 平台认证 | `/api/auth` | Cookie管理、登录状态 |
-| 发布任务 | `/api/publish` | 一键发布、历史记录 |
-| AI润色 | `/api/ai` | 内容风格优化 |
-| 模拟预览 | `/api/mock-preview` | 平台预览生成 |
+
+| 模块     | 路径前缀            | 说明                 |
+| -------- | ------------------- | -------------------- |
+| 文章管理 | `/api/articles`     | CRUD操作             |
+| 图片管理 | `/api/images`       | 图片上传/访问        |
+| 平台认证 | `/api/auth`         | Cookie管理、登录状态 |
+| 发布任务 | `/api/publish`      | 一键发布、历史记录   |
+| AI润色   | `/api/ai`           | 内容风格优化         |
+| 模拟预览 | `/api/mock-preview` | 平台预览生成         |
 
 ## 项目结构
 
 ```
 合作项目/
 ├── README.md                      # 本文件
-├── PROJECT_PLAN.md                # 项目分工与上传计划
-├── .gitignore
 ├── backend/                       # 后端服务
 │   ├── app/
+│   │   ├── __init__.py
 │   │   ├── main.py                # FastAPI入口
 │   │   ├── config.py              # 配置管理
 │   │   ├── database.py            # 数据库连接
 │   │   ├── models.py              # SQLAlchemy数据模型
 │   │   ├── schemas.py             # Pydantic数据验证
 │   │   ├── api/                   # API路由
+│   │   │   ├── __init__.py
 │   │   │   ├── articles.py        # 文章接口
 │   │   │   ├── auth.py            # 认证接口
 │   │   │   ├── images.py          # 图片接口
@@ -188,6 +191,7 @@ npm run dev
 │   │   │   ├── weixin.py          # 微信公众号
 │   │   │   └── xiaohongshu.py     # 小红书
 │   │   ├── services/              # 业务服务
+│   │   │   ├── __init__.py
 │   │   │   ├── content.py         # 内容处理
 │   │   │   ├── image_host.py      # 图片服务
 │   │   │   ├── browser.py         # 浏览器管理
@@ -234,25 +238,33 @@ npm run dev
 
 ### 后端配置
 
-| 配置文件 | 位置 | 说明 |
-|---------|------|------|
-| config.py | backend/app/config.py | 应用配置（数据库路径、API密钥等） |
-| database.py | backend/app/database.py | 数据库连接与会话管理 |
-| requirements.txt | backend/requirements.txt | Python依赖列表 |
+
+| 配置文件         | 位置                     | 说明                              |
+| ---------------- | ------------------------ | --------------------------------- |
+| config.py        | backend/app/config.py    | 应用配置（数据库路径、API密钥等） |
+| database.py      | backend/app/database.py  | 数据库连接与会话管理              |
+| requirements.txt | backend/requirements.txt | Python依赖列表                    |
 
 **配置项说明：**
+
 - 数据库：默认使用SQLite，文件位置 `backend/data/db.sqlite`
 - 图片存储：默认位置 `backend/data/images/`
 - DeepSeek API Key：需在环境变量或配置文件中设置
 
 ### 前端配置
 
-| 配置文件 | 位置 | 说明 |
-|---------|------|------|
-| vite.config.ts | frontend/vite.config.ts | Vite构建配置 |
-| tsconfig.json | frontend/tsconfig.json | TypeScript配置 |
-| package.json | frontend/package.json | 依赖与脚本配置 |
-| client.ts | frontend/src/api/client.ts | API基础URL配置 |
+
+| 配置文件       | 位置                       | 说明           |
+| -------------- | -------------------------- | -------------- |
+| vite.config.ts | frontend/vite.config.ts    | Vite构建配置   |
+| tsconfig.json  | frontend/tsconfig.json     | TypeScript配置 |
+| package.json   | frontend/package.json      | 依赖与脚本配置 |
+| client.ts      | frontend/src/api/client.ts | API基础URL配置 |
+
+**配置项说明：**
+
+- API基础URL：默认 `http://localhost:8000`，可根据需要修改
+- 端口：前端默认 `5173`，后端默认 `8000`
 
 ## 注意事项
 
@@ -273,19 +285,21 @@ npm run dev
 
 ### 常见问题
 
-| 问题 | 可能原因 | 解决方法 |
-|------|---------|---------|
-| 后端无法启动 | 端口被占用 | 修改 `uvicorn` 启动端口或关闭占用程序 |
-| 前端API连接失败 | 后端未启动或URL错误 | 检查后端服务状态和API地址配置 |
-| 平台发布失败 | Cookie过期或无效 | 重新导入或更新平台Cookie |
-| AI润色无响应 | API Key未配置 | 检查DeepSeek API Key是否正确设置 |
-| 图片无法上传 | 目录权限问题 | 确保 `backend/data/images/` 有写权限 |
+
+| 问题            | 可能原因            | 解决方法                             |
+| --------------- | ------------------- | ------------------------------------ |
+| 后端无法启动    | 端口被占用          | 修改`uvicorn` 启动端口或关闭占用程序 |
+| 前端API连接失败 | 后端未启动或URL错误 | 检查后端服务状态和API地址配置        |
+| 平台发布失败    | Cookie过期或无效    | 重新导入或更新平台Cookie             |
+| AI润色无响应    | API Key未配置       | 检查DeepSeek API Key是否正确设置     |
+| 图片无法上传    | 目录权限问题        | 确保`backend/data/images/` 有写权限  |
 
 ## 团队分工
 
 ### 叶佳洁
 
 **负责模块**：
+
 - 项目初始化与基础框架搭建
 - 文章管理CRUD功能
 - Markdown编辑器组件
@@ -293,6 +307,7 @@ npm run dev
 - 模拟预览功能
 
 **完成功能**：
+
 - 后端FastAPI项目初始化
 - 前端React+Vite脚手架搭建
 - 文章列表、创建、编辑、删除
@@ -303,6 +318,7 @@ npm run dev
 ### 蔡之阳
 
 **负责模块**：
+
 - 平台适配器基础架构
 - 各平台发布适配器
 - 平台认证管理
@@ -310,6 +326,7 @@ npm run dev
 - AI内容润色
 
 **完成功能**：
+
 - 适配器抽象基类与注册机制
 - 知乎API适配器
 - B站API适配器
