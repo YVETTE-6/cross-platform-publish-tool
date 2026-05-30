@@ -66,7 +66,7 @@ cd 合作项目
 ### 2. 后端配置
 
 ```bash
-cd backend
+cd bakend
 
 # 创建虚拟环境
 python -m venv venv
@@ -98,7 +98,7 @@ npm install
 ### 启动后端
 
 ```bash
-cd backend
+cd bakend
 venv\Scripts\activate  # Windows
 uvicorn app.main:app --reload
 ```
@@ -165,9 +165,9 @@ npm run dev
 ## 项目结构
 
 ```
-合作项目/
+cross-platform-publish-tool-main/
 ├── README.md                      # 本文件
-├── backend/                       # 后端服务
+├── bakend/                        # 后端服务（注意：目录名为 bakend）
 │   ├── app/
 │   │   ├── __init__.py
 │   │   ├── main.py                # FastAPI入口
@@ -176,6 +176,7 @@ npm run dev
 │   │   ├── models.py              # SQLAlchemy数据模型
 │   │   ├── schemas.py             # Pydantic数据验证
 │   │   ├── api/                   # API路由
+│   │   │   ├── __init__.py
 │   │   │   ├── articles.py        # 文章接口
 │   │   │   ├── auth.py            # 认证接口
 │   │   │   ├── images.py          # 图片接口
@@ -190,6 +191,7 @@ npm run dev
 │   │   │   ├── weixin.py          # 微信公众号
 │   │   │   └── xiaohongshu.py     # 小红书
 │   │   ├── services/              # 业务服务
+│   │   │   ├── __init__.py
 │   │   │   ├── content.py         # 内容处理
 │   │   │   ├── image_host.py      # 图片服务
 │   │   │   ├── browser.py         # 浏览器管理
@@ -199,20 +201,50 @@ npm run dev
 │   │   │   └── ai_service.py      # AI服务
 │   │   └── templates/             # HTML模板
 │   │       └── xiaohongshu.html
-│   ├── data/                      # 数据目录
 │   └── requirements.txt           # Python依赖
-└── frontend/
-    ├── public
-    ├── src
-    ├── README.md
-    ├── eslint.config.js
-    ├── index.html
-    ├── package-lock.json
-    ├── package.json
-    ├── tsconfig.app.json
-    ├── tsconfig.json
-    ├── tsconfig.node.json
-    └── vite.config.ts
+├── data/                          # 数据目录（自动生成）
+│   ├── cookies/                   # Cookie存储
+│   ├── images/                    # 图片存储
+│   ├── mock_output/               # 模拟预览输出
+│   └── multi_publish.db           # SQLite数据库
+├── frontend/                      # 前端服务
+│   ├── public/
+│   │   ├── favicon.svg
+│   │   └── icons.svg
+│   ├── src/
+│   │   ├── api/
+│   │   │   ├── articles.ts
+│   │   │   ├── auth.ts
+│   │   │   ├── client.ts
+│   │   │   ├── images.ts
+│   │   │   └── publish.ts
+│   │   ├── assets/
+│   │   ├── components/
+│   │   │   ├── ArticleList.tsx
+│   │   │   ├── AuthModal.tsx
+│   │   │   ├── EditorPanel.tsx
+│   │   │   ├── HistoryPanel.tsx
+│   │   │   ├── PublishPanel.tsx
+│   │   │   └── TopBar.tsx
+│   │   ├── stores/
+│   │   │   ├── aiStore.ts
+│   │   │   ├── articleStore.ts
+│   │   │   ├── authStore.ts
+│   │   │   └── publishStore.ts
+│   │   ├── types/
+│   │   │   └── index.ts
+│   │   ├── App.tsx
+│   │   ├── index.css
+│   │   └── main.tsx
+│   ├── README.md
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── tsconfig.app.json
+│   ├── tsconfig.json
+│   ├── tsconfig.node.json
+│   └── vite.config.ts
 ```
 
 ## 项目结构配置说明
@@ -222,14 +254,15 @@ npm run dev
 
 | 配置文件         | 位置                     | 说明                              |
 | ---------------- | ------------------------ | --------------------------------- |
-| config.py        | backend/app/config.py    | 应用配置（数据库路径、API密钥等） |
-| database.py      | backend/app/database.py  | 数据库连接与会话管理              |
-| requirements.txt | backend/requirements.txt | Python依赖列表                    |
+| config.py        | bakend/app/config.py    | 应用配置（数据库路径、API密钥等） |
+| database.py      | bakend/app/database.py  | 数据库连接与会话管理              |
+| requirements.txt | bakend/requirements.txt | Python依赖列表                    |
 
 **配置项说明：**
 
-- 数据库：默认使用SQLite，文件位置 `backend/data/db.sqlite`
-- 图片存储：默认位置 `backend/data/images/`
+- 数据库：默认使用SQLite，文件位置 `data/multi_publish.db`
+- 图片存储：默认位置 `data/images/`
+- Cookie存储：默认位置 `data/cookies/`
 - DeepSeek API Key：需在环境变量或配置文件中设置
 
 ### 前端配置
@@ -273,7 +306,7 @@ npm run dev
 | 前端API连接失败 | 后端未启动或URL错误 | 检查后端服务状态和API地址配置        |
 | 平台发布失败    | Cookie过期或无效    | 重新导入或更新平台Cookie             |
 | AI润色无响应    | API Key未配置       | 检查DeepSeek API Key是否正确设置     |
-| 图片无法上传    | 目录权限问题        | 确保`backend/data/images/` 有写权限  |
+| 图片无法上传    | 目录权限问题        | 确保`data/images/` 有写权限          |
 
 ## 团队分工
 
