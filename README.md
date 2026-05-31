@@ -1,5 +1,7 @@
 # 多平台内容发布工具
 
+> **Demo 视频**：[cross-platform-publish-tool DEMO - 哔哩哔哩](https://b23.tv/VhZsXw2)
+
 ## 项目概述
 
 **多平台内容发布工具** 是一个为内容创作者设计的一站式发布平台，支持在知乎、B站专栏、微信公众号、小红书等主流平台一键发布内容，同时提供AI内容润色和模拟预览功能。
@@ -79,10 +81,27 @@ source venv/bin/activate
 # 安装依赖
 pip install -r requirements.txt
 
+# 安装无头浏览器（小红书等平台的浏览器自动化发布依赖此步骤）
+patchright install chromium
+
 # 配置环境变量
 # 复制 .env.example 为 .env（如需要）
 # 编辑配置数据库路径、DeepSeek API Key等
 ```
+
+> **说明**：`patchright` 是 Playwright 的反检测分支，用于驱动 Chromium 浏览器完成平台扫码登录、内容发布等自动化操作。安装后会自动下载对应平台的 Chromium 二进制文件至本地缓存目录。
+>
+> **浏览器路径配置**：系统按以下优先级查找 Chromium 可执行文件：
+> 1. 环境变量 `CHROME_PATH`（推荐，可指向任意 Chrome/Chromium 可执行文件）
+> 2. 默认缓存目录 `%USERPROFILE%\AppData\Local\ms-playwright\chrome-win64\chrome.exe`
+>
+> 如需自定义路径，在启动后端前设置环境变量即可：
+> ```bash
+> # Windows PowerShell
+> $env:CHROME_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+> # Linux/Mac
+> export CHROME_PATH=/usr/bin/chromium-browser
+> ```
 
 ### 3. 前端配置
 
@@ -307,6 +326,264 @@ cross-platform-publish-tool-main/
 | 平台发布失败    | Cookie过期或无效    | 重新导入或更新平台Cookie             |
 | AI润色无响应    | API Key未配置       | 检查DeepSeek API Key是否正确设置     |
 | 图片无法上传    | 目录权限问题        | 确保`data/images/` 有写权限          |
+
+## 多平台发布扩展方案
+
+### 当前支持平台
+
+| 平台       | 认证方式   | 发布方式     | 特点                       |
+| ---------- | ---------- | ------------ | -------------------------- |
+| 知乎       | Cookie导入 | API          | 专业深度内容，支持Markdown |
+| B站专栏    | Cookie导入 | API          | 轻松活泼风格，标题限80字   |
+| 微信公众号 | Cookie导入 | API          | 需CSS内联，移除外链        |
+| 小红书     | 浏览器扫码 | 浏览器自动化 | 种草语气，限1000字         |
+
+### 扩展平台推荐
+
+#### 技术类平台
+
+**CSDN**：认证方式为Cookie导入，发布方式为API，内容格式为HTML并支持Markdown语法高亮。需处理代码块语言标识，优势是开发者社区影响力大。
+
+**掘金**：认证方式为Cookie导入，发布方式为API，内容格式为Markdown原生支持。需选择合适的技术标签，优势是前端开发者聚集地。
+
+**博客园**：认证方式为Cookie导入，发布方式为API，内容格式为HTML。需自定义样式，优势是老牌技术社区。
+
+#### 短内容平台
+
+**今日头条**：认证方式为Cookie导入或浏览器自动化，发布方式为API或浏览器自动化，内容格式为HTML并支持富文本。标题限30字，内容限5000字，优势是流量大且推荐算法强。
+
+**百家号**：认证方式为Cookie导入或浏览器自动化，发布方式为API或浏览器自动化，内容格式为HTML。审核严格需优质内容，优势是百度系流量支持。
+
+#### 社区类平台
+
+**简书**：认证方式为Cookie导入，发布方式为API，内容格式为Markdown原生支持。需设置合适的文章分类，优势是写作氛围好。
+
+**SegmentFault**：认证方式为Cookie导入，发布方式为API，内容格式为Markdown原生支持。需选择技术标签，优势是技术问答社区。
+
+#### 视频类平台（文章功能）
+
+**抖音**：认证方式和发布方式均为浏览器自动化，内容格式为纯文本+图片。标题限20字，内容限1000字，优势是短视频平台流量大。
+
+**快手**：认证方式和发布方式均为浏览器自动化，内容格式为纯文本+图片。标题限20字，内容限1000字，优势是下沉市场用户多。
+
+### 技术实现方案
+
+#### 适配器扩展模式
+
+基于现有架构，扩展新平台只需三步：
+
+```python
+# 1. 创建适配器文件
+# backend/app/adapters/toutiao.py
+
+from app.adapters.base import PlatformAdapter, AuthResult, PublishResult
+
+class ToutiaoAdapter(PlatformAdapter):
+    platform_id = "toutiao"
+    platform_name = "今日头条"
+  
+    async def check_auth(self) -> AuthResult:
+        # 实现认证检查
+        pass
+  
+    async def upload_image(self, image_path: str) -> str:
+        # 实现图片上传
+        pass
+  
+    async def publish(self, article: dict, draft: bool = True) -> PublishResult:
+        # 实现发布逻辑
+        pass
+
+# 2. 注册适配器
+# backend/app/main.py
+from app.adapters.toutiao import ToutiaoAdapter
+registry.register(ToutiaoAdapter())
+
+# 3. 前端添加平台选项
+# frontend/src/types/index.ts
+export const PLATFORMS: Platform[] = [
+  # ...现有平台
+  { id: 'toutiao', name: '今日头条' },
+]
+```
+
+#### 认证方式统一
+
+**API类平台（Cookie导入）**：
+
+```python
+async def check_auth(self) -> AuthResult:
+    cookies = load_cookies(self.platform_id)
+    if not cookies:
+        return AuthResult(ok=False, message=f"未找到{self.platform_name}Cookie")
+  
+    async with httpx.AsyncClient() as client:
+        resp = await client.get(
+            "https://api.example.com/user/info",
+            headers=self._get_headers(),
+            timeout=10,
+        )
+        if resp.status_code == 200:
+            data = resp.json()
+            return AuthResult(ok=True, message="已登录", account_name=data.get("nickname"))
+        return AuthResult(ok=False, message="Cookie已过期")
+```
+
+**浏览器自动化类平台**：
+
+```python
+async def start_login(self) -> dict:
+    context = await self._get_context(headless=False)
+    page = await context.new_page()
+    await page.goto(self.LOGIN_URL)
+  
+    # 等待用户操作（扫码/输入密码）
+    # 检测登录成功
+    # 保存Cookie和storage state
+    pass
+```
+
+#### 内容格式适配
+
+```python
+def _transform_content(self, html: str, article: dict) -> str:
+    # 1. 移除style属性（知乎）
+    html = re.sub(r'\s+style="[^"]*"', '', html)
+  
+    # 2. CSS内联（微信公众号）
+    if self.platform_id == "weixin":
+        html = css_inline.inline(html)
+  
+    # 3. 移除外部链接（微信公众号）
+    if self.platform_id == "weixin":
+        html = re.sub(r'<a[^>]*href="http[^"]*"[^>]*>(.*?)</a>', r'\1', html)
+  
+    # 4. Markdown转纯文本（小红书）
+    if self.platform_id == "xiaohongshu":
+        html = self._markdown_to_plain_text(article["content_markdown"])
+  
+    return html
+```
+
+#### 图片处理链路
+
+```python
+async def publish(self, article: dict, draft: bool = True) -> PublishResult:
+    # 1. 上传图片到各平台
+    image_map = {}
+    for image_path in article.get("images", []):
+        platform_url = await self.upload_image(image_path)
+        image_map[image_path] = platform_url
+  
+    # 2. 替换HTML中的图片路径
+    content_html = article["content_html"]
+    for local_path, platform_url in image_map.items():
+        content_html = content_html.replace(local_path, platform_url)
+  
+    # 3. 发布内容
+    # ...具体平台发布逻辑
+```
+
+#### AI内容润色扩展
+
+```python
+# backend/app/services/ai_service.py
+
+PLATFORM_PROMPTS = {
+    "zhihu": "你是一位专业的技术博主...",
+    "bilibili": "你是一位轻松活泼的UP主...",
+    "weixin": "你是一位专业的公众号作者...",
+    "xiaohongshu": "你是一位种草达人...",
+    # 新增平台
+    "toutiao": "你是一位今日头条的优质创作者，内容要通俗易懂，吸引大众读者...",
+    "csdn": "你是一位技术专家，内容要专业严谨，代码示例丰富...",
+    "juejin": "你是一位前端开发者，内容要实用，代码清晰...",
+}
+
+async def optimize_content(content: str, platform: str) -> str:
+    prompt = PLATFORM_PROMPTS.get(platform, "请优化以下内容...")
+    # 调用AI API
+    pass
+```
+
+### 实施步骤
+
+#### 优先级排序
+
+| 优先级 | 平台             | 类型       | 说明                         |
+| ------ | ---------------- | ---------- | ---------------------------- |
+| P0     | CSDN、掘金、博客园 | 技术类平台 | 开发者社区，技术内容发布首选 |
+| P1     | 今日头条、百家号   | 流量类平台 | 流量大，推荐算法强           |
+| P2     | 简书、SegmentFault | 社区类平台 | 写作氛围好，技术问答社区     |
+| P3     | 抖音、快手         | 视频类平台 | 短视频平台，文章功能较新     |
+
+#### 实施流程
+
+1. **平台调研**：分析目标平台的API接口或页面结构，确定认证方式，了解内容格式限制
+2. **适配器开发**：创建平台适配器文件，实现认证、上传、发布三个核心方法，处理平台特殊要求
+3. **前端集成**：更新平台列表，添加平台特定的UI元素，测试发布流程
+4. **测试验证**：单元测试适配器方法，集成测试发布流程，用户验收测试
+
+### 技术挑战与解决方案
+
+| 挑战           | 问题描述                             | 解决方案                                       |
+| -------------- | ------------------------------------ | ---------------------------------------------- |
+| 反爬机制       | 部分平台有严格的反爬检测             | 使用Patchright反检测分支，添加随机延迟，模拟真实用户行为 |
+| 内容格式差异   | 各平台对HTML/Markdown支持程度不同    | 实现平台特定的内容转换器，提供内容预览功能     |
+| 认证状态管理   | Cookie/Token过期、多账号管理         | 定期检查认证状态，提供一键重新登录             |
+| 图片处理       | 各平台图片上传限制不同               | 实现平台特定的图片压缩，支持图片格式转换       |
+
+### 扩展性设计
+
+#### 配置化平台
+
+```python
+# backend/app/config/platforms.py
+
+PLATFORM_CONFIG = {
+    "zhihu": {
+        "name": "知乎",
+        "auth_type": "cookie",
+        "content_type": "html",
+        "max_title_length": 100,
+        "max_content_length": 50000,
+        "supports_markdown": True,
+    },
+    "toutiao": {
+        "name": "今日头条",
+        "auth_type": "browser",
+        "content_type": "html",
+        "max_title_length": 30,
+        "max_content_length": 5000,
+        "supports_markdown": False,
+    },
+}
+```
+
+#### 插件化架构
+
+```python
+# 支持第三方平台插件
+class PlatformPlugin:
+    def __init__(self, platform_id: str, adapter_class: type):
+        self.platform_id = platform_id
+        self.adapter_class = adapter_class
+  
+    def register(self):
+        registry.register(self.adapter_class())
+```
+
+### 用户体验优化
+
+- **智能推荐**：根据文章内容自动推荐合适平台，提供平台特点对比，智能内容适配建议
+- **批量操作**：一键发布到所有平台，批量设置发布参数，定时发布管理
+- **数据分析**：各平台发布效果对比，内容表现统计，优化建议
+
+### 维护与迭代
+
+- **平台接口监控**：定期检查平台API变化，自动化测试用例，快速修复机制
+- **用户反馈收集**：发布失败原因分析，用户建议收集，优先级调整
+- **持续优化**：内容质量提升，发布效率优化，用户体验改进
 
 ## 团队分工
 
