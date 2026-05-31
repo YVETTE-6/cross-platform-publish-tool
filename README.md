@@ -61,8 +61,7 @@
 ### 1. 克隆项目
 
 ```bash
-git clone <repository-url>
-cd 合作项目
+git clone https://github.com/YVETTE-6/cross-platform-publish-tool.git
 ```
 
 ### 2. 后端配置
